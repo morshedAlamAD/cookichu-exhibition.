@@ -34,6 +34,7 @@ jobs:
           fi
           INDEX_DIR="$(dirname "$INDEX_FILE")"
           cp -R "$INDEX_DIR"/. dist/
+          cp index.html dist/index.html
           test -f dist/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
