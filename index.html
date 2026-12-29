@@ -55,20 +55,29 @@ deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX
 const musicBtn=document.getElementById('musicBtn');
 const musicPanel=document.getElementById('musicPanel');
 const youtubeMusic=document.getElementById('youtubeMusic');
-let musicOpen=false;
+let musicOpen=false,musicStarted=false;
+function startChosenTrack(){
+  if(musicStarted)return;
+  musicStarted=true;
+  musicPanel.hidden=false;
+  musicOpen=true;
+  musicBtn.textContent='♫ Music is on · Player';
+  musicBtn.setAttribute('aria-expanded','true');
+  youtubeMusic.src='https://www.youtube-nocookie.com/embed/FoCG-WNsZio?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=FoCG-WNsZio';
+}
 musicBtn.addEventListener('click',()=>{
+  if(!musicStarted){startChosenTrack();return;}
   musicOpen=!musicOpen;
   musicPanel.hidden=!musicOpen;
-  musicBtn.textContent=musicOpen?'♫ Close music':'♫ Play our song';
+  musicBtn.textContent=musicOpen?'♫ Hide player':'♫ Show music player';
   musicBtn.setAttribute('aria-expanded',String(musicOpen));
-  if(musicOpen&&!youtubeMusic.src){
-    youtubeMusic.src='https://www.youtube-nocookie.com/embed/FoCG-WNsZio?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=FoCG-WNsZio';
-  }
 });
-// A screen tap advances the story; the soundtrack player stays independent.
+// The first tap anywhere in the story starts the soundtrack; mobile
+// browsers require a user gesture before unmuted audio can begin.
 deck.addEventListener('click',e=>{
   if(Date.now()<suppressTapUntil)return;
   if(e.target.closest('button,a,input,textarea,select'))return;
+  if(!musicStarted)startChosenTrack();
   show(Math.min(page+1,slides.length-1));
 });
 show(0);
