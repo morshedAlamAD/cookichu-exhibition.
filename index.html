@@ -2,145 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbf6f1">
-<title>My Little Cookie</title>
+<meta name="theme-color" content="#f8f1ed">
+<title>My Little Cookie ♡</title>
 <style>
-:root{--ink:#493d49;--muted:#817582;--rose:#b8798b;--paper:#fbf6f1;--lav:#eee8f2;--line:#e8dce2}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-button{font:inherit}.deck{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f5e8eb 0,transparent 58%),linear-gradient(145deg,#fbf6f1,#f0ebf4)}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(38px,7vw,90px) clamp(25px,8vw,120px) 42px;opacity:0;visibility:hidden;transform:translate3d(7%,0,0) rotateY(-5deg) scale(.975);transform-origin:left center;transition:opacity .48s ease,transform .72s cubic-bezier(.16,1,.3,1),visibility .48s;overflow-y:auto;backface-visibility:hidden}
-.slide.active{opacity:1;visibility:visible;transform:translate3d(0,0,0) rotateY(0) scale(1);z-index:1}.slide.active .inner{animation:arrive .8s cubic-bezier(.2,.8,.2,1) both}@keyframes arrive{0%{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.slide.from-left{transform:translate3d(-7%,0,0) rotateY(5deg) scale(.975);transform-origin:right center}.slide.active.from-left{transform:translate3d(0,0,0) rotateY(0) scale(1)}
-.inner{width:min(920px,100%);margin:auto;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
-h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;margin:15px 0 28px}h2{font-size:clamp(34px,6vw,66px);line-height:1.12;margin:12px 0 24px}
-.lead{font-size:clamp(18px,2.3vw,24px);line-height:1.75;color:#6d606d;max-width:760px;margin:0 auto}.small{font-style:italic;color:var(--muted);font-size:18px}.ornament{color:var(--rose);font-size:28px;letter-spacing:.5em;margin:30px 0}
-.quote{max-width:780px;margin:25px auto;font-size:clamp(25px,4vw,43px);line-height:1.5;font-style:italic;color:#665767}.quote:before{content:'“';color:#c38d9d}.quote:after{content:'”';color:#c38d9d}
-.cover-photo{position:relative;width:clamp(205px,27vw,245px);height:clamp(205px,27vw,245px);margin:2px auto 22px;padding:6px;background:#fff;border:1px solid #e8cfd7;border-radius:43% 57% 61% 39% / 48% 42% 58% 52%;box-shadow:0 14px 34px #8f64751f;transform:rotate(-4deg)}
-.cover-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.cover-photo:after{content:'♡';position:absolute;right:-13px;bottom:4px;width:34px;height:34px;display:grid;place-items:center;background:#fff7f5;border:1px solid #e8cfd7;border-radius:50%;color:#b8798b;font-size:22px;box-shadow:0 5px 15px #493d4918}
-.photo-frame img{border-radius:52% 48% 43% 57% / 43% 46% 54% 57%;border:7px solid #fff;box-shadow:0 18px 55px #493d4920,0 0 0 1px #ead9df}
-.duo img{border:6px solid #fff;border-radius:43% 57% 51% 49% / 47% 42% 58% 53%;box-shadow:0 15px 40px #493d4918,0 0 0 1px #ead9df}
-.duo img:nth-child(2){border-radius:57% 43% 44% 56% / 42% 55% 45% 58%;transform:translateY(10px) rotate(2deg)}
-@media(max-width:620px){.cover-photo{width:min(225px,58vw);height:min(225px,58vw);margin:4px auto 18px}.photo-frame img{border-width:5px}.duo img{border-width:4px}}
-.photo-slide{padding-top:35px}.photo-frame{height:min(66vh,650px);width:min(780px,100%);margin:0 auto 22px;display:flex;align-items:center;justify-content:center}.photo-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 18px 55px #493d4920}.caption{font-size:clamp(16px,2vw,20px);font-style:italic;color:var(--muted);margin:0 auto;max-width:680px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,24px);align-items:center;max-width:760px;margin:25px auto 12px}.duo img{width:100%;height:clamp(190px,38vh,390px);object-fit:cover;border:6px solid #fff;border-radius:43% 57% 51% 49% / 47% 42% 58% 53%;box-shadow:0 15px 40px #493d4918}.duo img:nth-child(2){border-radius:57% 43% 44% 56% / 42% 55% 45% 58%;transform:translateY(8px) rotate(2deg)}
-.letter{max-width:760px;margin:auto;text-align:left;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#675c68}.letter p{margin:0 0 19px}.signature{color:var(--rose);font-style:italic}
-.music{position:fixed;right:18px;top:16px;z-index:12;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:9px 14px;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);font-size:13px}
-.music[aria-pressed="true"]{background:#f4e8ed;border-color:#d9b8c4}
-.joke-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:820px;margin:28px auto 12px}.joke-card{appearance:none;border:1px solid #e8dce2;background:#fffaf8;border-radius:22px;padding:18px 13px;min-height:210px;color:var(--ink);box-shadow:0 12px 28px #493d4910;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:center}.joke-card:active{transform:scale(.97)}.joke-card:hover{transform:translateY(-5px);box-shadow:0 17px 30px #493d4918}.joke-art{font-size:48px;display:block;margin:5px 0 13px;filter:drop-shadow(0 5px 5px #493d4910)}.joke-title{display:block;font-size:18px;font-style:italic;margin-bottom:10px}.joke-answer{display:block;font:14px/1.55 Arial,sans-serif;color:#887584}.joke-answer[hidden]{display:none}.joke-card.revealed{background:#f5edf3;border-color:#d9b8c4}.joke-card.revealed .joke-answer{color:#6d5367}.joke-tip{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a8996;margin-top:18px}@media(max-width:620px){.joke-grid{gap:8px;margin:18px auto 8px}.joke-card{min-height:190px;padding:13px 8px;border-radius:17px}.joke-art{font-size:38px}.joke-title{font-size:15px}.joke-answer{font-size:12px;line-height:1.45}}
-
-.hint{font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8996;margin-top:38px;animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{opacity:.45;transform:translateY(3px)}}
-/* tiny interactive details */
-.deck:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.28;background-image:radial-gradient(#c99cab 0.65px,transparent .65px);background-size:23px 23px;mask-image:linear-gradient(transparent,#000 25%,transparent 90%)}
-.progress{position:fixed;left:50%;top:18px;transform:translateX(-50%);width:min(170px,42vw);height:3px;background:#e8dce2;border-radius:8px;z-index:13;overflow:hidden}.progress span{display:block;height:100%;width:16.666%;background:linear-gradient(90deg,#c38d9d,#a98cae);border-radius:8px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.page-count{position:fixed;left:20px;top:12px;z-index:13;color:#9a8996;font:10px Arial,sans-serif;letter-spacing:.16em}
-.spark{position:fixed;z-index:20;pointer-events:none;color:#c58da0;font:18px Georgia,serif;animation:sparkle .85s ease-out forwards}@keyframes sparkle{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(90deg)}}
-@media(max-width:620px){.progress{top:17px}.page-count{left:12px;top:12px;font-size:9px}}
-@media(max-width:620px){.slide{padding:48px 22px 30px}.slide .inner{padding:8px 0}.photo-frame{height:57vh}.duo{gap:10px;margin:20px auto 8px}.duo img{height:clamp(155px,29vh,250px);border-width:4px}.lead{line-height:1.55}.music{top:10px;right:10px}}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
-
-.page-game{position:fixed;z-index:14;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:8px 10px 8px 15px;border:1px solid #e8dce2;border-radius:30px;background:#fffdf9ed;box-shadow:0 8px 28px #493d4914;backdrop-filter:blur(12px)}
-.game-prompt{font:11px Arial,sans-serif;color:#806e7c;max-width:180px}.game-next{border:0;border-radius:24px;background:#b8798b;color:white;padding:11px 15px;font:12px Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.float-sticker{position:fixed;z-index:4;right:7%;bottom:22%;font-size:clamp(36px,7vw,64px);pointer-events:none;filter:drop-shadow(0 8px 9px #493d4915);animation:stickerBob 3s ease-in-out infinite}
-@keyframes stickerBob{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-13px) rotate(-8deg)}}
-@media(max-width:620px){.page-game{bottom:max(10px,env(safe-area-inset-bottom));gap:7px;padding:7px 8px 7px 11px}.game-prompt{font-size:10px;max-width:120px}.game-next{padding:10px 12px;font-size:11px}.float-sticker{right:4%;bottom:20%;font-size:38px}}
+:root{--ink:#403641;--muted:#887c87;--rose:#bd8294;--cream:#fbf6f0;--pink:#f4e4e8;--lav:#eeeaf5;--gold:#c5a36c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}button{font:inherit}
+.deck{height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#f8e7e8 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#eae5f2 0,transparent 42%),var(--cream)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:66px clamp(22px,7vw,100px) 76px;overflow-y:auto;opacity:0;visibility:hidden;transform:translate3d(0,35px,0) scale(.98);transition:opacity .55s ease,transform .75s cubic-bezier(.2,.8,.2,1),visibility .55s}
+.slide.active{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);z-index:2}.slide.active .inner{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.slide.enter-left{transform:translateX(-8vw) rotate(-1deg)}.slide.enter-right{transform:translateX(8vw) rotate(1deg)}.slide.enter-up{transform:translateY(9vh) scale(.96)}.slide.enter-down{transform:translateY(-9vh) scale(.96)}
+.inner{width:min(900px,100%);margin:auto;text-align:center}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;color:var(--rose);margin-bottom:17px}
+h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,102px);line-height:.98;margin:10px 0 20px;letter-spacing:-.045em}h2{font-size:clamp(35px,6vw,68px);line-height:1.08;margin:12px 0 20px;letter-spacing:-.035em}
+.lead{font-size:clamp(17px,2.2vw,23px);line-height:1.7;color:#706471;max-width:740px;margin:0 auto}.tiny{font-size:15px;color:var(--muted);font-style:italic}.accent{color:var(--rose);font-style:italic}.ornament{font-size:25px;letter-spacing:.45em;color:var(--rose);margin:22px 0}
+.primary,.soft,.text-btn{border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}.primary{background:var(--ink);color:#fff;border-radius:40px;padding:15px 23px;font:12px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 9px 22px #40364120}.primary:hover,.soft:hover{transform:translateY(-3px)}.soft{background:#fffaf8;color:var(--ink);border:1px solid #ead9df;border-radius:35px;padding:13px 19px;font:12px Arial,sans-serif;box-shadow:0 8px 20px #4036410d}.text-btn{background:transparent;color:var(--rose);font:italic 15px Georgia,serif;text-decoration:underline;text-underline-offset:5px;padding:12px}
+.cover-photo{width:clamp(190px,27vw,245px);height:clamp(190px,27vw,245px);margin:18px auto 22px;padding:6px;background:white;border:1px solid #e8cfd7;border-radius:43% 57% 61% 39%/48% 42% 58% 52%;box-shadow:0 18px 45px #8f64751f;transform:rotate(-4deg)}.cover-photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photo-pair{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,28px);margin:26px auto 16px;max-width:690px}.photo-pair img{width:44%;height:clamp(180px,35vh,330px);object-fit:cover;border:7px solid #fff;box-shadow:0 16px 38px #4036411b;border-radius:46% 54% 43% 57%/47% 43% 57% 53%}.photo-pair img:nth-child(2){transform:translateY(12px) rotate(3deg);border-radius:55% 45% 58% 42%/43% 55% 45% 57%}
+.single-photo{width:min(310px,68vw);height:min(42vh,340px);object-fit:cover;border:8px solid white;border-radius:48% 52% 42% 58%/52% 43% 57% 48%;box-shadow:0 18px 45px #40364120;margin:15px auto}
+.note{max-width:730px;margin:25px auto 0;text-align:left;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#665c68}.note p{margin:0 0 17px}
+.float-heart{position:absolute;color:#d8a8b5;opacity:.7;font-size:25px;animation:drift 5s ease-in-out infinite;pointer-events:none}@keyframes drift{50%{transform:translateY(-16px) rotate(14deg)}}
+.corner-btn{position:absolute;right:clamp(18px,7vw,90px);bottom:clamp(24px,7vh,65px)}.left-btn{position:absolute;left:clamp(18px,7vw,90px);bottom:clamp(24px,7vh,65px)}.top-btn{position:absolute;right:25px;top:70px}
+.envelope{width:min(390px,80vw);margin:24px auto 10px;position:relative}.envelope button{width:100%;border:1px solid #e4cbd3;background:linear-gradient(145deg,#fff9f8,#f1e3e9);border-radius:18px;padding:32px 20px;box-shadow:0 16px 35px #493d4914;cursor:pointer;color:#765c6a}.envelope .seal{display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:#bd8294;color:white;font-size:25px;margin:0 auto 12px;box-shadow:0 5px 15px #bd829455}.hidden-note{display:none;max-width:650px;margin:22px auto 0;padding:22px;border-radius:18px;background:#fff9f7;border:1px solid #ead9df;color:#685a67;font-size:18px;line-height:1.7}.hidden-note.open{display:block;animation:rise .6s both}
+.memory-card{max-width:640px;margin:25px auto 0;padding:25px;border:1px solid #ead9df;background:#fffaf8;border-radius:25px;box-shadow:0 15px 35px #4036410d}.memory-card p{font-size:clamp(19px,2.5vw,26px);line-height:1.5;font-style:italic;color:#665767}
+.music{position:fixed;right:14px;top:13px;z-index:20;border:1px solid #e8dce2;background:#fff9;border-radius:30px;padding:9px 13px;color:var(--ink);font:11px Arial,sans-serif;backdrop-filter:blur(9px)}
+.page-count{position:fixed;left:17px;top:15px;z-index:20;color:#9a8996;font:10px Arial,sans-serif;letter-spacing:.14em}.progress{position:fixed;left:50%;top:20px;transform:translateX(-50%);width:min(150px,35vw);height:3px;background:#e8dce2;border-radius:8px;z-index:20;overflow:hidden}.progress span{display:block;height:100%;width:14%;background:var(--rose);transition:width .5s}
+.spark{position:fixed;z-index:30;pointer-events:none;color:#c58da0;font:20px Georgia,serif;animation:spark .9s ease-out forwards}@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(90deg) scale(1.5)}}
+.runaway{position:relative}.final-sign{color:var(--rose);font-style:italic}
+@media(max-width:620px){.slide{padding:62px 22px 78px}.lead{line-height:1.58}.cover-photo{width:min(205px,54vw);height:min(205px,54vw);margin:12px auto 16px}.photo-pair{gap:10px;margin:20px auto 10px}.photo-pair img{height:clamp(160px,27vh,235px);border-width:4px}.corner-btn{right:18px;bottom:18px}.left-btn{left:18px;bottom:18px}.top-btn{top:64px;right:18px}.note{line-height:1.7}.memory-card{padding:18px}.music{top:10px;right:9px}.page-count{left:10px;top:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="deck" aria-label="My Little Cookie">
-<section class="slide active"><div class="inner"><div class="eyebrow">A little something for you</div><h1>Hey,<br><em>my little cookie.</em></h1><div class="cover-photo"><img src="assets/photo-1.jpg" alt="my little cookie"></div><p class="lead">Hey, my little cookie. How are you doing? I hope you're smiling today. I made this little thing for you because sometimes I have more to say than I manage to say out loud. So come on, turn the pages. I have a few things I want you to know. ♡</p><div class="ornament">♡ · ✧ · ♡</div><p class="small">And yes, this is all for you.</p><div class="hint">Tap anywhere to turn the page · little surprises ahead</div></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">Something I've wanted to say</div><h2>You make me smile<br>in little ways.</h2><p class="lead">You know what? You make me smile more than you probably realise. It can be your funny little expressions, the things you say out of nowhere, or just the way you are. Even the smallest moments with you can turn an ordinary day into a nicer one. I wonder if you ever notice how effortlessly lovely you can be?</p><div class="duo"><img src="assets/photo-2.jpg" alt="my little cookie, a favourite moment"><img src="assets/photo-3.jpg" alt="Another lovely moment"></div><p class="caption">A couple of moments I wanted to keep here.</p></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">And that's not all</div><h2>There's a lot to like<br>about you.</h2><p class="lead">There's so much I admire about you. Your playful side, your little quirks, your expressions, and the way you bring your own kind of energy into a moment. You're lovely when you're cheerful, but you don't have to be cheerful all the time to be wonderful. You don't need to impress anyone or be perfect. Just being you is already pretty amazing.</p><div class="duo"><img src="assets/photo-4.jpg" alt="my little cookie smiling"><img src="assets/photo-5.jpg" alt="my little cookie being herself"></div></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">A small wish for you</div><h2>Be a little kinder<br>to yourself, okay?</h2><p class="lead">And hey, please don't be too hard on yourself, okay? I know some days feel heavy, and sometimes things just don't go the way you hoped. But one difficult day, one bad result, or one mistake can never define how amazing you are. You can take your time, figure things out slowly, and be a little messy along the way. You don't have to handle every little thing perfectly.</p><div class="duo"><img src="assets/photo-6.jpg" alt="A favourite photo of my little cookie"><img src="assets/photo-7.jpg" alt="Another favourite photo of my little cookie"></div></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">A few more, because why not?</div><div class="duo"><img src="assets/photo-8.jpg" alt="my little cookie, another favourite moment"><img src="assets/photo-9.jpg" alt="my little cookie, one more favourite moment"></div><p class="quote">I'm really glad I got to know you.</p><p class="lead">I hope you get to do all the little and big things that make you happy. I hope you explore, laugh until your cheeks hurt, discover new favourite places, meet kind people, and collect memories you'll smile about later. There's so much waiting for you, my little cookie. I really hope you enjoy it all.</p></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">A little Bangladeshi comedy break</div><h2>Three meme-coded confessions.<br>Zero chill from me.</h2><p class="lead">POV: I tried to act nonchalant around you. It lasted 0.4 seconds. Tap for evidence. 💀</p><div class="joke-grid">
-<button class="joke-card" type="button" aria-expanded="false"><span class="joke-art">😎</span><span class="joke-title">Nonchalant era</span><span class="joke-answer" hidden>Me: “I’m actually so nonchalant.” Also me after you say “hiii”: *kicks feet, smiles at the ceiling, forgets my own name.* Very demure. Very embarrassing. 😭</span><span class="joke-answer">Tap to reveal the punchline</span></button>
-<button class="joke-card" type="button" aria-expanded="false"><span class="joke-art">🫠</span><span class="joke-title">Delulu department</span><span class="joke-answer" hidden>You liked my message? Wow. I have already planned our Nobel Prize acceptance speech. Please ignore me, my delulu subscription renewed automatically. 🤡</span><span class="joke-answer">Tap to reveal the punchline</span></button>
-<button class="joke-card" type="button" aria-expanded="false"><span class="joke-art">🫡</span><span class="joke-title">Locked-in simp</span><span class="joke-answer" hidden>In my hood, everybody is normal… except me. One cute smile from you and bro is LOCKED IN. Huss huss huss—respectfully, I am not beating the simp allegations. 💀</span><span class="joke-answer">Tap to reveal the punchline</span></button>
-</div><p class="joke-tip">Meme energy: chronically online. Simp level: unrepairable. ♡</p><div class="ornament">✧ · ♡ · ✧</div><p class="small">If you laughed, no you didn't. I am maintaining my nonchalant image. 😌</p></div></section>
-<section class="slide"><div class="inner"><div class="eyebrow">One last thing</div><h2>A little note<br>from me to you.</h2><div class="letter"><p>Okay, one thing I really want you to remember: you're genuinely special. I love how you can be playful, thoughtful, funny, and completely yourself. You have so many lovely little things about you, and I hope you never start believing you're anything less than amazing.</p><p>You don't have to pretend you're okay with me. If you've had a rough day, if something is bothering you, or if you just want to talk about the most random thing, I'm here. I'll listen, I'll cheer you on, and I'll be happy to share a little moment with you. You don't have to find the perfect words.</p><p>And please, live your life freely. Try things, make mistakes, laugh loudly, change your mind, and follow whatever makes you happy. I'll always wish good things for you, and whenever you need a friend, you can count on me. No pressure, no expectations—just someone who cares and is here for you.</p><p class="signature">Made with a lot of warmth, admiration, and a very big smile meant for you. ♡</p></div><div class="ornament">♡</div><p class="small">I hope this made you smile, even just a little.</p></div></section>
+<main class="deck" aria-label="A little world for my little cookie">
+<section class="slide active" data-enter="enter-up">
+<div class="inner"><div class="eyebrow">A little world, made just for you</div><h1>Hey,<br><span class="accent">my little cookie.</span></h1><div class="cover-photo"><img src="assets/photo-1.jpg" alt="A favourite photo"></div><p class="lead">I made you a tiny place to pause for a moment. No big reason, no special occasion. I just wanted to remind you that there's someone out here who thinks the world is a little lovelier with you in it.</p><div class="ornament">♡ · ✧ · ♡</div><button class="primary" id="startBtn">I made this for you. Come in ♡</button><p class="tiny" style="margin-top:15px">P.S. There may be a few silly buttons. I regret nothing.</p></div>
+</section>
+<section class="slide" data-enter="enter-left">
+<div class="inner"><div class="eyebrow">First, a tiny reminder</div><h2>You have no idea<br>how <span class="accent">lovely</span> you are.</h2><p class="lead">Not just in photos. It's in the way you laugh, the random things you say, your little expressions, and all those details you probably don't even notice about yourself. You don't have to do anything extraordinary to be someone worth appreciating. You already are.</p><div class="photo-pair"><img src="assets/photo-2.jpg" alt="A lovely moment"><img src="assets/photo-3.jpg" alt="Another lovely moment"></div><p class="tiny">I hope you get to see yourself with a little of the kindness other people see in you.</p><button class="soft corner-btn" data-next>Okay, enough compliments… for now →</button></div>
+</section>
+<section class="slide" data-enter="enter-right">
+<div class="inner"><div class="eyebrow">A very important announcement</div><h2>Officially declaring<br>you are <span class="accent">one of a kind.</span></h2><div class="photo-pair"><img src="assets/photo-4.jpg" alt="A favourite smile"><img src="assets/photo-5.jpg" alt="A favourite memory"></div><p class="lead">Your laugh should be protected. Your smile deserves its own appreciation post. And your ability to be cute without even trying? Honestly, suspicious. How are you doing all that without a user manual?</p><div style="margin-top:25px"><button class="soft" id="complimentBtn">Tap for one more compliment</button></div><div class="hidden-note" id="complimentReveal">You have this quietly wonderful way of making ordinary moments feel worth remembering. That's a rare little superpower. Don't ever underestimate it. ♡</div><button class="primary corner-btn" data-next>Fine, impress me more →</button></div>
+</section>
+<section class="slide" data-enter="enter-down">
+<div class="inner"><div class="eyebrow">For the days you forget</div><h2>You're allowed to be<br>a <span class="accent">work in progress.</span></h2><p class="lead">You don't have to be productive every day. You don't have to get every answer right, make everyone happy, or pretend you're okay when you're tired. A bad day doesn't make you a failure. A mistake doesn't make you less capable. Please give yourself the patience you so easily deserve.</p><img class="single-photo" src="assets/photo-6.jpg" alt="A gentle reminder"><div><button class="soft" id="hugBtn">Press here for a tiny virtual hug</button></div><div class="hidden-note" id="hugReveal">A very soft, very long hug. No advice, no questions, no pressure. Just a reminder that you can breathe, take your time, and begin again whenever you're ready. 🫂</div><button class="primary left-btn" data-next>I'm keeping this reminder →</button></div>
+</section>
+<section class="slide" data-enter="enter-left">
+<div class="inner"><div class="eyebrow">Something I hope you never forget</div><h2>Please make room for<br><span class="accent">your own happiness.</span></h2><div class="photo-pair"><img src="assets/photo-7.jpg" alt="A happy memory"><img src="assets/photo-8.jpg" alt="A lovely moment"></div><p class="lead">Go explore. Try the things you've been curious about. Take the photos, visit the places, laugh at silly things, make mistakes, change your mind, and collect stories that belong only to you. I hope life surprises you in the sweetest ways. You deserve a life that feels like yours.</p><p class="tiny" style="margin-top:17px">And if you ever need a friend to cheer you on, you know where to find me.</p><button class="soft top-btn" data-next>There's one last thing…</button></div>
+</section>
+<section class="slide" data-enter="enter-up">
+<div class="inner"><div class="eyebrow">A little envelope, just for you</div><h2>Open when you're<br><span class="accent">ready to smile.</span></h2><div class="envelope"><button id="letterBtn"><span class="seal">♡</span><strong style="font-size:22px;font-weight:400">A note with your name on it</strong><br><span class="tiny">Tap the seal to open</span></button></div><div class="hidden-note" id="letterReveal"><p>My little cookie, I hope you know how much good you bring into the world just by being yourself. I hope you never measure your worth by a grade, a difficult day, someone else's opinion, or a moment when you don't feel your best.</p><p>There is so much ahead of you, and I hope you meet it with curiosity, courage, and that lovely little spark that's yours. I hope you find people and places that make you feel safe, understood, and free to be completely yourself.</p><p>Thank you for being you. I'm genuinely glad our paths crossed. I'll always wish you happiness, even on the days when all you can manage is getting through the day. And whenever you feel like sharing a story, a silly thought, or absolutely nothing important, I'll be happy to listen.</p><p class="final-sign">You deserve all the gentle, beautiful things life has to offer. Always remember that. ♡</p></div><p class="tiny" style="margin-top:17px">There's no rush. Take your time.</p><button class="primary corner-btn" id="endingBtn">One last little surprise ✨</button></div>
+</section>
+<section class="slide" data-enter="enter-right">
+<div class="inner"><div class="eyebrow">Before you go</div><h2>Keep being<br><span class="accent">wonderfully you.</span></h2><div class="cover-photo"><img src="assets/photo-9.jpg" alt="One more favourite photo"></div><p class="lead">If this little world made you smile, then it did exactly what I hoped it would. Take that smile with you, okay? The world needs more of it.</p><div class="ornament">♡ · ✧ · ♡</div><p class="quote" style="font-size:clamp(24px,4vw,40px);font-style:italic">I'm really, really glad I got to know you.</p><p class="final-sign">Made with care, just for you.</p><button class="text-btn" id="againBtn">Psst… want to start the little adventure again?</button></div>
+</section>
 </main>
-
-<div class="page-count" id="pageCount">01 / 06</div><div class="progress" aria-hidden="true"><span id="progressFill"></span></div><button class="music" id="musicBtn" type="button" aria-pressed="false">♫ Play soft piano</button><div class="page-game"><span class="game-prompt" id="gamePrompt">Ready for a tiny adventure?</span><button class="game-next" id="gameNext" type="button">Unlock the next surprise ✨</button></div><div class="float-sticker" id="floatSticker" aria-hidden="true">💗</div>
-
+<div class="page-count" id="pageCount">01 / 07</div><div class="progress"><span id="progressFill"></span></div><button class="music" id="musicBtn" aria-pressed="false">♫ Play soft piano</button>
 <script>
-const slides=[...document.querySelectorAll('.slide')];
-const gamePrompt=document.getElementById('gamePrompt'),gameNext=document.getElementById('gameNext'),floatSticker=document.getElementById('floatSticker');
-const gameLines=[
-['Mission: accept your fan club membership.','Next surprise, please 💅','💗'],
-['Tiny challenge: think of one thing that made you smile today.','I did it, next! ✨','🥹'],
-['Send a silent compliment to the photo in your head.','Compliment delivered 💌','🌷'],
-['Mini quest: unclench your jaw and relax your shoulders. Cute people need rest too.','Okay, I deserve a break 🫶','🧸'],
-['Choose your vibe: softie, chaos, or both? Correct answer: both.','Obviously both 😂','🪩'],
-['Joke checkpoint: tap all three cards before moving on.','I survived the cringe 😭','🤡'],
-['Final level: send yourself one kind thought. You deserve it.','Open my final note ♡','💞']
-];
-function setGame(){const line=gameLines[page]||gameLines[0];gamePrompt.textContent=line[0];gameNext.textContent=line[1];floatSticker.textContent=line[2];}
-
-let page=0;
-const pageCount=document.getElementById('pageCount'),progressFill=document.getElementById('progressFill');
-function show(i){if(i<0||i>=slides.length||i===page)return;const direction=i>page?'':'from-left';slides[page].classList.remove('active','from-left');page=i;slides[page].classList.toggle('from-left',direction==='from-left');pageCount.textContent=String(page+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progressFill.style.width=((page+1)/slides.length*100)+'%';setGame();requestAnimationFrame(()=>slides[page].classList.add('active'))}
-function sparkle(x,y){['✧','♡','·','✦','✧'].forEach((s,i)=>{const el=document.createElement('span');el.className='spark';el.textContent=s;el.style.left=(x+(Math.random()*44-22))+'px';el.style.top=(y+(Math.random()*30-15))+'px';el.style.setProperty('--dx',(Math.random()*100-50)+'px');el.style.setProperty('--dy',(-35-Math.random()*65)+'px');el.style.animationDelay=(i*35)+'ms';document.body.appendChild(el);setTimeout(()=>el.remove(),1000)})}
-document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(Math.min(page+1,slides.length-1))}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(Math.max(page-1,0))}});
-document.querySelectorAll('.joke-card').forEach(card=>{card.addEventListener('click',()=>{const answer=card.querySelector('.joke-answer[hidden]');const hint=card.querySelector('.joke-answer:not([hidden])');if(answer){answer.hidden=false;hint.hidden=true;card.classList.add('revealed');card.setAttribute('aria-expanded','true');sparkle(card.getBoundingClientRect().left+card.offsetWidth/2,card.getBoundingClientRect().top+35)}})});
-const deck=document.querySelector('.deck');
-let startX=0,suppressTapUntil=0;
-deck.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
-deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65){suppressTapUntil=Date.now()+500;show(Math.max(0,Math.min(slides.length-1,page+(dx<0?1:-1))))}},{passive:true});
-const musicBtn=document.getElementById('musicBtn');
-let audioContext=null,musicStarted=false,musicMuted=false,scheduler=null,nextNoteTime=0,step=0;
-const tempo=76,beat=60/tempo;
-const progression=[
-  [48,55,60,64,67,71,76], // Cmaj7
-  [45,52,57,60,64,67,72], // Am7
-  [41,48,53,57,60,64,69], // Fmaj7
-  [43,50,55,59,62,64,69]  // G6
-];
-function pianoNote(midi,when,duration,velocity){
-  const ctx=audioContext, fundamental=440*Math.pow(2,(midi-69)/12);
-  const voice=ctx.createGain(); voice.gain.setValueAtTime(0.0001,when);
-  voice.gain.exponentialRampToValueAtTime(Math.max(.0002,velocity),when+.012);
-  voice.gain.exponentialRampToValueAtTime(.0001,when+duration);
-  const tone=ctx.createBiquadFilter();tone.type='lowpass';tone.frequency.setValueAtTime(3600,when);tone.frequency.exponentialRampToValueAtTime(850,when+duration);
-  voice.connect(tone);tone.connect(ctx.destination);
-  [1,2,3,4].forEach((partial,index)=>{
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type='sine';osc.frequency.setValueAtTime(fundamental*partial,when);
-    gain.gain.value=[1,.34,.12,.035][index];
-    osc.connect(gain);gain.connect(voice);osc.start(when);osc.stop(when+duration+.04);
-  });
-}
-function scheduleMusic(){
-  if(!audioContext||musicMuted)return;
-  while(nextNoteTime<audioContext.currentTime+.35){
-    const chord=progression[Math.floor(step/8)%progression.length];
-    const beatIndex=step%8;
-    if(beatIndex===0)pianoNote(chord[0],nextNoteTime,2.6,.055);
-    const pattern=[2,3,4,5,4,3,2,1];
-    const note=chord[pattern[beatIndex]];
-    pianoNote(note,nextNoteTime,1.65,beatIndex%2===0?.032:.024);
-    if(beatIndex===2||beatIndex===6)pianoNote(chord[4],nextNoteTime+.015,1.2,.014);
-    nextNoteTime+=beat*.5;step++;
-  }
-}
-async function startMusic(){
-  if(!audioContext){audioContext=new (window.AudioContext||window.webkitAudioContext)();}
-  await audioContext.resume();
-  musicStarted=true;musicMuted=false;nextNoteTime=audioContext.currentTime+.08;
-  musicBtn.textContent='♫ Soft piano · On';musicBtn.setAttribute('aria-pressed','true');
-  if(scheduler)clearInterval(scheduler);scheduler=setInterval(scheduleMusic,100);scheduleMusic();
-}
-musicBtn.addEventListener('click',async()=>{
-  if(!musicStarted||musicMuted){await startMusic();return;}
-  musicMuted=true;musicBtn.textContent='♫ Play soft piano';musicBtn.setAttribute('aria-pressed','false');
-  if(scheduler)clearInterval(scheduler);if(audioContext)await audioContext.suspend();
-});
-// A first tap starts the soundtrack; the bottom button controls page turns.
-deck.addEventListener('click',e=>{if(!musicStarted&&!e.target.closest('button,a,input,textarea,select'))startMusic();});
-gameNext.addEventListener('click',()=>{
- if(page===slides.length-1){sparkle(innerWidth/2,innerHeight*.55);gamePrompt.textContent='You made it! Go be ridiculously wonderful. ♡';gameNext.textContent='Back to the beginning ↺';gameNext.onclick=()=>{gameNext.onclick=null;show(0);};return;}
- sparkle(innerWidth/2,innerHeight*.78);show(Math.min(page+1,slides.length-1));
-});
-pageCount.textContent='01 / '+String(slides.length).padStart(2,'0');progressFill.style.width=(100/slides.length)+'%';setGame();
+const slides=[...document.querySelectorAll('.slide')],count=document.getElementById('pageCount'),fill=document.getElementById('progressFill');let page=0;
+function sparkle(x,y){['♡','✧','✦','♡','·','✧'].forEach((s,i)=>{const e=document.createElement('span');e.className='spark';e.textContent=s;e.style.left=x+(Math.random()*60-30)+'px';e.style.top=y+(Math.random()*30-15)+'px';e.style.setProperty('--x',(Math.random()*120-60)+'px');e.style.setProperty('--y',(-35-Math.random()*90)+'px');e.style.animationDelay=i*45+'ms';document.body.append(e);setTimeout(()=>e.remove(),1100)})}
+function show(n){if(n<0||n>=slides.length||n===page)return;slides[page].classList.remove('active');page=n;slides[page].classList.remove('enter-left','enter-right','enter-up','enter-down');slides[page].classList.add(slides[page].dataset.enter||'enter-up');count.textContent=String(page+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');fill.style.width=((page+1)/slides.length*100)+'%';requestAnimationFrame(()=>slides[page].classList.add('active'));sparkle(innerWidth*(.25+Math.random()*.5),innerHeight*(.25+Math.random()*.5))}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();sparkle(e.clientX||innerWidth/2,e.clientY||innerHeight/2);show(Math.min(page+1,slides.length-1))}));
+document.getElementById('startBtn').addEventListener('click',e=>{e.stopPropagation();sparkle(e.clientX,e.clientY);show(1);if(!musicStarted)startMusic()});
+function reveal(btnId,boxId,lines){const b=document.getElementById(btnId),box=document.getElementById(boxId);b.addEventListener('click',e=>{e.stopPropagation();box.classList.toggle('open');b.textContent=box.classList.contains('open')?lines[1]:lines[0];sparkle(e.clientX,e.clientY)})}
+reveal('complimentBtn','complimentReveal',['Tap for one more compliment','Okay, I said what I said ♡']);reveal('hugBtn','hugReveal',['Press here for a tiny virtual hug','Hug received? Good. 🫂']);
+document.getElementById('letterBtn').addEventListener('click',e=>{e.stopPropagation();document.getElementById('letterReveal').classList.toggle('open');e.currentTarget.querySelector('.tiny').textContent='A little warmth, whenever you need it';sparkle(e.clientX,e.clientY)});
+document.getElementById('endingBtn').addEventListener('click',e=>{e.stopPropagation();sparkle(e.clientX,e.clientY);show(6)});
+document.getElementById('againBtn').addEventListener('click',()=>show(0));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(Math.min(page+1,slides.length-1))}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(Math.max(0,page-1))}});
+let sx=0;document.querySelector('.deck').addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});document.querySelector('.deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>90)show(Math.max(0,Math.min(slides.length-1,page+(dx<0?1:-1))))},{passive:true});
+let audioContext=null,musicStarted=false,musicMuted=false,timer=null,step=0,nextTime=0;const beat=60/72,progression=[[48,55,60,64,67,71,76],[45,52,57,60,64,67,72],[41,48,53,57,60,64,69],[43,50,55,59,62,64,69]];
+function note(midi,when,dur,vol){const f=440*Math.pow(2,(midi-69)/12),g=audioContext.createGain(),filter=audioContext.createBiquadFilter();g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.015);g.gain.exponentialRampToValueAtTime(.0001,when+dur);filter.type='lowpass';filter.frequency.setValueAtTime(3000,when);filter.frequency.exponentialRampToValueAtTime(900,when+dur);g.connect(filter);filter.connect(audioContext.destination);[1,2,3].forEach((p,i)=>{const o=audioContext.createOscillator(),v=audioContext.createGain();o.type='sine';o.frequency.value=f*p;v.gain.value=[1,.25,.07][i];o.connect(v);v.connect(g);o.start(when);o.stop(when+dur+.03)})}
+function tick(){if(!audioContext||musicMuted)return;while(nextTime<audioContext.currentTime+.3){const c=progression[Math.floor(step/8)%4],k=step%8;if(k===0)note(c[0],nextTime,2.8,.045);note(c[[2,3,4,5,4,3,2,1][k]],nextTime,1.7,.025);if(k===2||k===6)note(c[4],nextTime+.01,1.1,.012);nextTime+=beat*.5;step++}}
+async function startMusic(){if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();musicStarted=true;musicMuted=false;nextTime=audioContext.currentTime+.08;document.getElementById('musicBtn').textContent='♫ Piano on';document.getElementById('musicBtn').setAttribute('aria-pressed','true');clearInterval(timer);timer=setInterval(tick,100);tick()}
+document.getElementById('musicBtn').addEventListener('click',async e=>{e.stopPropagation();if(!musicStarted||musicMuted){await startMusic()}else{musicMuted=true;clearInterval(timer);await audioContext.suspend();e.currentTarget.textContent='♫ Play soft piano';e.currentTarget.setAttribute('aria-pressed','false')}});
+count.textContent='01 / '+String(slides.length).padStart(2,'0');fill.style.width=(100/slides.length)+'%';
 </script>
 </body></html>
