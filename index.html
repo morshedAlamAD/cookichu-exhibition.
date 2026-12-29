@@ -27,6 +27,9 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,102px);line-height:.98;margi
 .page-count{position:fixed;left:17px;top:15px;z-index:20;color:#9a8996;font:10px Arial,sans-serif;letter-spacing:.14em}.progress{position:fixed;left:50%;top:20px;transform:translateX(-50%);width:min(150px,35vw);height:3px;background:#e8dce2;border-radius:8px;z-index:20;overflow:hidden}.progress span{display:block;height:100%;width:14%;background:var(--rose);transition:width .5s}
 .spark{position:fixed;z-index:30;pointer-events:none;color:#c58da0;font:20px Georgia,serif;animation:spark .9s ease-out forwards}@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(90deg) scale(1.5)}}
 .runaway{position:relative}.final-sign{color:var(--rose);font-style:italic}
+/* Keep navigation buttons in the content flow so they never cover text or photos. */
+.corner-btn,.left-btn,.top-btn{position:static;display:inline-block;margin:24px 8px 0;max-width:100%}
+
 @media(max-width:620px){.slide{padding:62px 22px 78px}.lead{line-height:1.58}.cover-photo{width:min(205px,54vw);height:min(205px,54vw);margin:12px auto 16px}.photo-pair{gap:10px;margin:20px auto 10px}.photo-pair img{height:clamp(160px,27vh,235px);border-width:4px}.corner-btn{right:18px;bottom:18px}.left-btn{left:18px;bottom:18px}.top-btn{top:64px;right:18px}.note{line-height:1.7}.memory-card{padding:18px}.music{top:10px;right:9px}.page-count{left:10px;top:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
