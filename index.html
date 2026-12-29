@@ -42,6 +42,40 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,102px);line-height:.98;margi
 
 @media(max-width:620px){.slide{padding:62px 22px 78px}.lead{line-height:1.58}.cover-photo{width:min(205px,54vw);height:min(205px,54vw);margin:12px auto 16px}.photo-pair{gap:10px;margin:20px auto 10px}.photo-pair img{height:clamp(160px,27vh,235px);border-width:4px}.corner-btn{right:18px;bottom:18px}.left-btn{left:18px;bottom:18px}.top-btn{top:64px;right:18px}.note{line-height:1.7}.memory-card{padding:18px}.music{top:10px;right:9px}.page-count{left:10px;top:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Give each page's photos a distinct, playful composition. */
+.cover-photo{position:relative;isolation:isolate;transform:rotate(-5deg) translateX(-8px);transition:transform .5s ease,box-shadow .5s ease}
+.cover-photo:after{content:"♡";position:absolute;right:-22px;bottom:4px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#fff0f3;color:var(--rose);font:26px Georgia;box-shadow:0 8px 22px #7c52621c;z-index:2}
+.slide.active .cover-photo{animation:photoFloat 5s ease-in-out infinite}
+@keyframes photoFloat{0%,100%{transform:rotate(-5deg) translate(-8px,0)}50%{transform:rotate(-2deg) translate(5px,-7px)}}
+.photo-pair{position:relative;min-height:clamp(190px,34vh,330px);align-items:center;gap:0;max-width:650px}
+.photo-pair img{position:relative;width:43%;height:clamp(175px,32vh,300px);transition:transform .45s ease}
+.photo-pair img:first-child{z-index:1;transform:translate(12px,8px) rotate(-7deg)}
+.photo-pair img:nth-child(2){z-index:2;transform:translate(-8px,-8px) rotate(6deg)}
+.slide:nth-child(2) .photo-pair img:first-child{transform:translate(12px,13px) rotate(-9deg);border-radius:56% 44% 48% 52%/42% 56% 44% 58%}
+.slide:nth-child(2) .photo-pair img:nth-child(2){transform:translate(-8px,-12px) rotate(7deg);border-radius:42% 58% 55% 45%/55% 43% 57% 45%}
+.slide:nth-child(3) .photo-pair{max-width:560px;min-height:clamp(205px,36vh,340px)}
+.slide:nth-child(3) .photo-pair img{width:47%;height:clamp(190px,34vh,315px)}
+.slide:nth-child(3) .photo-pair img:first-child{transform:translate(25px,4px) rotate(-11deg);border-radius:22px 48% 22px 48%}
+.slide:nth-child(3) .photo-pair img:nth-child(2){transform:translate(-18px,13px) rotate(9deg);border-radius:48% 22px 48% 22px}
+.slide:nth-child(5) .photo-pair img:first-child{transform:translate(8px,-4px) rotate(-6deg);border-radius:48% 18px 48% 18px}
+.slide:nth-child(5) .photo-pair img:nth-child(2){transform:translate(-5px,17px) rotate(8deg);border-radius:18px 48% 18px 48%}
+.single-photo{display:block;transform:rotate(4deg);transition:transform .5s ease}
+.slide:nth-child(4) .single-photo{border-radius:25px 48% 25px 48%;transform:rotate(-4deg) translateX(8px)}
+.slide.active:nth-child(4) .single-photo{animation:gentleTilt 6s ease-in-out infinite}
+@keyframes gentleTilt{0%,100%{transform:rotate(-4deg) translate(8px,0)}50%{transform:rotate(2deg) translate(-5px,-5px)}}
+.slide:nth-child(7) .cover-photo{transform:rotate(5deg) translateX(8px);border-radius:55% 45% 35% 65%/45% 55% 45% 55%}
+.slide:nth-child(7).active .cover-photo{animation:finalFloat 5s ease-in-out infinite}
+@keyframes finalFloat{0%,100%{transform:rotate(5deg) translate(8px,0)}50%{transform:rotate(1deg) translate(-4px,-7px)}}
+@media(max-width:620px){
+ .photo-pair{min-height:clamp(170px,27vh,235px);max-width:100%}
+ .photo-pair img{width:46%;height:clamp(155px,25vh,220px);border-width:5px}
+ .slide:nth-child(3) .photo-pair{min-height:clamp(180px,29vh,245px)}
+ .slide:nth-child(3) .photo-pair img{height:clamp(165px,27vh,230px)}
+ .cover-photo:after{right:-13px;width:39px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){.slide.active .cover-photo,.slide.active:nth-child(4) .single-photo{animation:none}}
+
 </style>
 </head>
 <body>
