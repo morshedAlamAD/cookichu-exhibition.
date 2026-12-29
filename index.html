@@ -5,77 +5,62 @@
 <meta name="theme-color" content="#fbf6f1">
 <title>A Little World Called Cookichu</title>
 <style>
-:root{--ink:#463b48;--muted:#817582;--rose:#b8798b;--paper:#fbf6f1;--lav:#eee8f2;--line:#e8dce2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.75}button,a{font:inherit}.wrap{width:min(960px,90%);margin:auto}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}h1,h2,h3,p{font-weight:400}h1{font-size:clamp(48px,9vw,92px);line-height:1.03;margin:22px 0}h2{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:12px 0 20px}h3{font-size:24px}.intro{font-size:clamp(17px,2.2vw,21px);max-width:690px;color:#6d606d}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 0;background:radial-gradient(ellipse at 50% 35%,#f4e5e9 0,transparent 55%),linear-gradient(145deg,#fbf6f1,#f1edf5)}.hero .inner{max-width:790px}.hero .small{font-size:18px;color:var(--muted);font-style:italic}.ornament{color:var(--rose);font-size:25px;letter-spacing:.5em;margin:32px 0}.btn{display:inline-block;border:1px solid #cdaab5;border-radius:40px;padding:11px 24px;color:var(--ink);text-decoration:none;background:#fff9;cursor:pointer;margin:8px}.section{padding:100px 0}.section.alt{background:#f4eef2}.center{text-align:center}.copy{max-width:700px;margin:0 auto 36px;font-size:19px;color:#6d606d}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:42px 0}.photo{margin:0}.photo img{display:block;width:100%;height:clamp(250px,48vw,480px);object-fit:cover;border-radius:5px;box-shadow:0 12px 35px #55435414}.photo:nth-child(3n) img{height:350px}.photo figcaption{font-size:16px;font-style:italic;color:var(--muted);padding:12px 4px}.note{max-width:620px;margin:44px auto;padding:28px 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:22px;font-style:italic;text-align:center}.letter{max-width:720px;margin:35px auto;background:#fff9f6;padding:clamp(25px,5vw,55px);border:1px solid #eadde2;box-shadow:0 14px 45px #5543540c;font-size:19px}.letter p{margin:0 0 20px}.signature{font-style:italic;color:var(--rose);margin-top:30px!important}.footer{padding:65px 0;text-align:center;color:var(--muted);font-style:italic}.music{position:fixed;right:18px;bottom:18px;z-index:5;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:10px 16px;color:var(--ink);cursor:pointer;backdrop-filter:blur(10px)}.tiny{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}@media(max-width:620px){.gallery{grid-template-columns:1fr;gap:18px}.photo img,.photo:nth-child(3n) img{height:auto;max-height:560px}.section{padding:75px 0}.note{font-size:19px}}
+:root{--ink:#493d49;--muted:#817582;--rose:#b8798b;--paper:#fbf6f1;--lav:#eee8f2;--line:#e8dce2}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit}.deck{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f5e8eb 0,transparent 58%),linear-gradient(145deg,#fbf6f1,#f0ebf4)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(38px,7vw,90px) clamp(25px,8vw,120px) 105px;opacity:0;visibility:hidden;transform:translateX(4%);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),visibility .55s;overflow-y:auto}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:1}
+.slide.from-left{transform:translateX(-4%)}.slide.active.from-left{transform:translateX(0)}
+.inner{width:min(920px,100%);margin:auto;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
+h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;margin:15px 0 28px}h2{font-size:clamp(34px,6vw,66px);line-height:1.12;margin:12px 0 24px}
+.lead{font-size:clamp(18px,2.3vw,24px);line-height:1.75;color:#6d606d;max-width:760px;margin:0 auto}.small{font-style:italic;color:var(--muted);font-size:18px}.ornament{color:var(--rose);font-size:28px;letter-spacing:.5em;margin:30px 0}
+.quote{max-width:780px;margin:25px auto;font-size:clamp(25px,4vw,43px);line-height:1.5;font-style:italic;color:#665767}.quote:before{content:'“';color:#c38d9d}.quote:after{content:'”';color:#c38d9d}
+.photo-slide{padding-top:35px}.photo-frame{height:min(66vh,650px);width:min(780px,100%);margin:0 auto 22px;display:flex;align-items:center;justify-content:center}.photo-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 18px 55px #493d4920}.caption{font-size:clamp(16px,2vw,20px);font-style:italic;color:var(--muted);margin:0 auto;max-width:680px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;max-width:920px;margin:28px auto}.duo img{width:100%;height:min(54vh,520px);object-fit:contain;border-radius:4px;box-shadow:0 15px 40px #493d4918}
+.letter{max-width:760px;margin:auto;text-align:left;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#675c68}.letter p{margin:0 0 19px}.signature{color:var(--rose);font-style:italic}
+.controls{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 18px 20px;background:linear-gradient(transparent,#fbf6f1eF 35%)}
+.nav{border:1px solid #cdaab5;background:#fff9;border-radius:50px;padding:10px 19px;color:var(--ink);cursor:pointer;min-width:88px;backdrop-filter:blur(8px)}.nav:disabled{opacity:.35;cursor:default}
+.progress{font:11px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);min-width:54px;text-align:center}.dots{display:flex;gap:6px;align-items:center}.dot{border:0;width:6px;height:6px;padding:0;border-radius:10px;background:#d9c7ce;cursor:pointer;transition:all .2s}.dot.active{width:19px;background:var(--rose)}
+.music{position:fixed;right:18px;top:16px;z-index:12;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:9px 14px;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);font-size:13px}
+.hint{font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8996;margin-top:38px}
+@media(max-width:620px){.slide{padding:48px 22px 100px}.photo-frame{height:57vh}.duo{gap:10px}.duo img{height:40vh}.dots{gap:4px}.dot{width:5px;height:5px}.dot.active{width:13px}.nav{min-width:72px;padding:9px 13px}.controls{gap:10px}.music{top:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="inner wrap">
+<main class="deck" aria-label="A click-through presentation for Cookichu">
+<section class="slide active"><div class="inner">
 <div class="eyebrow">A little something, made with care</div>
 <h1>A Little World<br><em>Called Cookichu</em></h1>
-<p class="intro">Not every little world needs a map. Some are made of colours, expressions, tiny details, unexpected smiles—and the kind of presence that quietly makes ordinary days feel a little more memorable.</p>
-<div class="ornament">✧ · ✧ · ✧</div>
-<p class="small">A small collection of things I notice, and hope you never forget about yourself.</p>
-<a class="btn" href="#begin">Come on in</a>
-</div></header>
-<main id="begin">
-<section class="section"><div class="wrap center">
-<div class="eyebrow">Before the photographs</div><h2>For the person behind them</h2>
-<p class="copy">Cookichu, this isn't really about having the prettiest pictures or putting together a perfect exhibition. It's about you. About the little things that make you you—the expressions you make without thinking, the colours you carry so effortlessly, and the personality that comes through even in a still photograph.</p>
-<p class="copy">Sometimes people don't realise how lovely they are in the eyes of someone else. So I wanted to make a little place where you could pause for a moment and see yourself through a kinder lens.</p>
-<div class="note">You don't have to do anything extraordinary to be someone worth appreciating. Being yourself is already something special.</div>
+<p class="lead">A little presentation of colours, expressions, tiny details—and one person who makes ordinary moments feel a little more memorable.</p>
+<div class="ornament">✧ · ✧ · ✧</div><p class="small">Take your time. There's no hurry.</p><div class="hint">Use the arrows to turn the pages</div>
 </div></section>
-<section class="section alt"><div class="wrap">
-<div class="center"><div class="eyebrow">Chapter one</div><h2>Little moments, lovely you</h2>
-<p class="copy">Some moments don't try to be beautiful. They simply happen to be. And somehow, you make even the simplest frame feel like it has a story of its own.</p></div>
-<div class="gallery">
-<figure class="photo"><img src="assets/photo-1.jpg" alt="A photograph from Cookichu's collection"><figcaption>Somewhere between a pose and a moment, there's a little bit of your magic.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-2.jpg" alt="A photograph from Cookichu's collection"><figcaption>Two photographs, one outfit, and absolutely no shortage of charm.</figcaption></figure>
-</div><div class="note">There's something lovely about the way you can make a moment feel like your own.</div>
-</div></section>
-<section class="section"><div class="wrap">
-<div class="center"><div class="eyebrow">Chapter two</div><h2>A palette of you</h2>
-<p class="copy">Some colours belong to flowers, some to sunsets, and some seem to find their way into someone's little world. These frames reminded me that beauty has many moods—and you seem to have a way of carrying each one.</p></div>
-<div class="gallery">
-<figure class="photo"><img src="assets/photo-3.jpg" alt="A photograph from Cookichu's collection"><figcaption>A little sunshine found its way into the frame.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-4.jpg" alt="A photograph from Cookichu's collection"><figcaption>A quiet kind of lovely.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-5.jpg" alt="A photograph from Cookichu's collection"><figcaption>Soft colours, unmistakable charm.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-6.jpg" alt="A photograph from Cookichu's collection"><figcaption>A little drama, a lot of elegance.</figcaption></figure>
-</div><div class="note">I hope you never become so used to your own reflection that you forget there's something wonderful to see.</div>
-</div></section>
-<section class="section alt"><div class="wrap">
-<div class="center"><div class="eyebrow">Chapter three</div><h2>The little details</h2>
-<p class="copy">Sometimes it's not the photograph you remember, but the tiny expression that made you look twice. The details that might seem ordinary to you can become someone's favourite part of a memory.</p></div>
-<div class="gallery">
-<figure class="photo"><img src="assets/photo-7.jpg" alt="A photograph from Cookichu's collection"><figcaption>Mirror, mirror... let's not make this a difficult question.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-8.jpg" alt="A photograph from Cookichu's collection"><figcaption>An expression with its own personality.</figcaption></figure>
-<figure class="photo"><img src="assets/photo-9.jpg" alt="A photograph from Cookichu's collection"><figcaption>The kind of smile that makes a photograph feel warmer.</figcaption></figure>
-</div><div class="note">A little bit of sunshine, a little bit of mischief, and a personality that refuses to be ordinary.</div>
-</div></section>
-<section class="section"><div class="wrap center">
-<div class="eyebrow">A few things I hope you know</div><h2>Beyond the frame</h2>
-<div class="letter">
-<p>I hope you know that you're appreciated—not only on the days when you're smiling, dressed up, or feeling confident, but also on the quiet days when you don't feel like your best self.</p>
-<p>I notice the little things. Your different expressions, your playful side, the way you can be thoughtful, the way you have your own opinions and your own way of seeing things. Even the things you might call imperfections are part of what makes you wonderfully human.</p>
-<p>I hope life gives you room to explore, make mistakes, change your mind, laugh loudly, discover new things and become whoever you want to be. Never feel that you have to make yourself smaller or different to fit anyone else's expectations.</p>
-<p>And when you doubt yourself, I hope you remember that your worth was never measured by grades, photographs, achievements, or how well you think you're doing. You matter simply because you're you.</p>
-<p>I'm grateful that our paths crossed. I may not always find the perfect words, but I wanted to make something that says, in its own little way: your presence has mattered to me, and I'm glad this world has a Cookichu in it.</p>
-<p class="signature">With a little admiration, a lot of warmth, and a smile I hope this brings you.</p>
-<p class="signature">Your friendly curator ♡</p>
-</div>
-</div></section>
-<section class="section alt"><div class="wrap center">
-<div class="eyebrow">The last page, not the last word</div><h2>Keep your little spark</h2>
-<p class="copy">Well, Cookichu, that's the end of this little exhibition. Just a collection of photographs, a few words, and a handful of reasons to remind you how lovely it is that you're you.</p>
-<p class="copy">Keep exploring. Keep laughing. Be gentle with yourself when things get difficult, and never stop making room for the things that make you happy. I hope this little surprise made you smile, even if only for a moment.</p>
-<div class="ornament">♡</div><p class="small">Some people leave a little colour in the world. You do that, too.</p>
-</div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">A thought before we begin</div><p class="quote">You don't have to do anything extraordinary to be someone worth appreciating. Being yourself is already something special.</p><p class="lead">This little space is about the person behind the photographs—the expressions, the personality, and all the small things that make you, you.</p></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">01 · Little moments</div><h2>Some moments<br>stay a little longer.</h2><div class="duo"><img src="assets/photo-1.jpg" alt="Cookichu, photograph one"><img src="assets/photo-2.jpg" alt="Cookichu, photograph two"></div><p class="caption">Somewhere between a pose and a moment, there's a little bit of your magic.</p></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">02 · A little reminder</div><p class="quote">There's something lovely about the way you can make a moment feel like your own.</p><p class="lead">Maybe you don't always notice it. But the little details can leave the warmest impressions.</p></div></section>
+<section class="slide photo-slide"><div class="inner"><div class="eyebrow">03 · A palette of you</div><div class="photo-frame"><img src="assets/photo-3.jpg" alt="Cookichu, photograph three"></div><p class="caption">A little sunshine found its way into the frame.</p></div></section>
+<section class="slide photo-slide"><div class="inner"><div class="eyebrow">04 · Quiet kind of lovely</div><div class="photo-frame"><img src="assets/photo-4.jpg" alt="Cookichu, photograph four"></div><p class="caption">Some beauty doesn't need to ask for attention.</p></div></section>
+<section class="slide photo-slide"><div class="inner"><div class="eyebrow">05 · Soft colours</div><div class="photo-frame"><img src="assets/photo-5.jpg" alt="Cookichu, photograph five"></div><p class="caption">Soft colours, unmistakable charm.</p></div></section>
+<section class="slide photo-slide"><div class="inner"><div class="eyebrow">06 · A little drama</div><div class="photo-frame"><img src="assets/photo-6.jpg" alt="Cookichu, photograph six"></div><p class="caption">A little drama, a lot of elegance.</p></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">07 · The little details</div><p class="quote">Sometimes it's not the photograph you remember, but the tiny expression that made you look twice.</p><p class="lead">The things you might call ordinary can become someone's favourite part of a memory.</p></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">08 · Expressions with personality</div><div class="duo"><img src="assets/photo-7.jpg" alt="Cookichu, photograph seven"><img src="assets/photo-8.jpg" alt="Cookichu, photograph eight"></div><p class="caption">Mirror, mirror... let's not make this a difficult question. An expression with its own personality.</p></div></section>
+<section class="slide photo-slide"><div class="inner"><div class="eyebrow">09 · A warmer frame</div><div class="photo-frame"><img src="assets/photo-9.jpg" alt="Cookichu, photograph nine"></div><p class="caption">The kind of smile that makes a photograph feel warmer.</p></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">A few things I hope you know</div><h2>Beyond the frame.</h2><div class="letter"><p>I hope you know that you're appreciated—not only on the days when you're smiling, dressed up, or feeling confident, but also on the quiet days when you don't feel like your best self.</p><p>I notice the little things: your different expressions, your playful side, the way you can be thoughtful, and the way you have your own opinions and your own way of seeing things.</p></div></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">And a little more</div><div class="letter"><p>I hope life gives you room to explore, make mistakes, change your mind, laugh loudly, discover new things and become whoever you want to be. Never feel that you have to make yourself smaller or different to fit anyone else's expectations.</p><p>When you doubt yourself, remember that your worth was never measured by grades, photographs, achievements, or how well you think you're doing. You matter simply because you're you.</p><p>I'm grateful that our paths crossed. I may not always find the perfect words, but I wanted to make something that says, in its own little way: your presence has mattered to me, and I'm glad this world has a Cookichu in it.</p><p class="signature">With a little admiration, a lot of warmth, and a smile I hope this brings you.<br>Your friendly curator ♡</p></div></div></section>
+<section class="slide"><div class="inner"><div class="eyebrow">The last page, not the last word</div><h2>Keep your<br>little spark.</h2><p class="lead">Keep exploring. Keep laughing. Be gentle with yourself when things get difficult, and never stop making room for the things that make you happy.</p><div class="ornament">♡</div><p class="quote">Some people leave a little colour in the world. You do that, too.</p><p class="small">I hope this little surprise made you smile, even if only for a moment.</p></div></section>
 </main>
-<footer class="footer"><div class="wrap">Made with care, just for your little world. <span class="tiny">✧ Cookichu ✧</span></div></footer>
 <audio id="music" src="assets/soft-piano.wav" loop preload="none"></audio>
-<button class="music" id="musicBtn" type="button" aria-label="Play or pause music">♫ Play music</button>
+<button class="music" id="musicBtn" type="button">♫ Play music</button>
+<nav class="controls" aria-label="Presentation navigation"><button class="nav" id="prev" type="button">← Back</button><div class="dots" id="dots" aria-label="Choose a page"></div><span class="progress" id="progress">01 / 14</span><button class="nav" id="next" type="button">Next →</button></nav>
 <script>
-const audio=document.getElementById('music'),btn=document.getElementById('musicBtn');
-btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='♫ Pause music'}catch(e){btn.textContent='Music unavailable'}}else{audio.pause();btn.textContent='♫ Play music'}});
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress');
+let page=0;
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.type='button';d.setAttribute('aria-label','Go to page '+(i+1));d.addEventListener('click',()=>show(i));dots.appendChild(d)});
+function show(i){if(i<0||i>=slides.length)return;const direction=i>page?'':'from-left';slides[page].classList.remove('active','from-left');page=i;slides[page].classList.toggle('from-left',direction==='from-left');requestAnimationFrame(()=>slides[page].classList.add('active'));[...dots.children].forEach((d,j)=>d.classList.toggle('active',j===page));progress.textContent=String(page+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=page===0;next.disabled=page===slides.length-1}
+prev.addEventListener('click',()=>show(page-1));next.addEventListener('click',()=>show(page+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(Math.min(page+1,slides.length-1))}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(Math.max(page-1,0))}});
+let startX=0;document.querySelector('.deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.querySelector('.deck').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65)show(Math.max(0,Math.min(slides.length-1,page+(dx<0?1:-1))))},{passive:true});
+const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');musicBtn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Pause music'}catch(e){musicBtn.textContent='Music unavailable'}}else{audio.pause();musicBtn.textContent='♫ Play music'}});
+show(0);
 </script>
 </body></html>
