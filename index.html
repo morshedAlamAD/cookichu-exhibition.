@@ -76,26 +76,63 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,102px);line-height:.98;margi
 }
 @media(prefers-reduced-motion:reduce){.slide.active .cover-photo,.slide.active:nth-child(4) .single-photo{animation:none}}
 
+
+/* Glossy 3D-style emoji decorations and short-lived emoji bursts. */
+.emoji-orbit{position:absolute;z-index:4;display:grid;place-items:center;width:clamp(42px,6vw,66px);height:clamp(42px,6vw,66px);border-radius:50%;font-family:system-ui,sans-serif;font-size:clamp(27px,4vw,40px);background:linear-gradient(145deg,#ffffffed,#fff0f5c9);border:1px solid #ffffffd9;box-shadow:inset -5px -7px 12px #d8b7c344,inset 4px 4px 9px #fff,0 12px 25px #5b42501e;text-shadow:0 4px 4px #4d34452b;cursor:pointer;user-select:none;animation:emojiBob 3.6s ease-in-out infinite;transition:transform .25s,filter .25s}
+.emoji-orbit:active{transform:scale(.84) rotate(-12deg);filter:brightness(1.08)}
+@keyframes emojiBob{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -10px;rotate:6deg}}
+.slide:nth-child(1) .emoji-orbit{top:20%;right:9%}
+.slide:nth-child(1) .emoji-orbit.second{top:auto;right:auto;bottom:20%;left:9%;animation-delay:-1.3s}
+.slide:nth-child(2) .emoji-orbit{top:23%;left:8%}
+.slide:nth-child(2) .emoji-orbit.second{top:auto;left:auto;right:8%;bottom:22%;animation-delay:-1.8s}
+.slide:nth-child(3) .emoji-orbit{top:18%;right:10%}
+.slide:nth-child(3) .emoji-orbit.second{top:auto;right:auto;bottom:18%;left:9%;animation-delay:-.8s}
+.slide:nth-child(4) .emoji-orbit{top:20%;left:8%}
+.slide:nth-child(4) .emoji-orbit.second{top:auto;left:auto;right:9%;bottom:18%;animation-delay:-1.5s}
+.slide:nth-child(5) .emoji-orbit{top:19%;right:8%}
+.slide:nth-child(5) .emoji-orbit.second{top:auto;right:auto;bottom:19%;left:8%;animation-delay:-2s}
+.slide:nth-child(6) .emoji-orbit{top:19%;left:8%}
+.slide:nth-child(6) .emoji-orbit.second{top:auto;left:auto;right:8%;bottom:18%;animation-delay:-1s}
+.slide:nth-child(7) .emoji-orbit{top:18%;right:9%}
+.slide:nth-child(7) .emoji-orbit.second{top:auto;right:auto;bottom:18%;left:9%;animation-delay:-1.7s}
+.emoji-burst{position:fixed;z-index:80;pointer-events:none;left:0;top:0;font-family:system-ui,sans-serif;font-size:clamp(24px,5vw,48px);filter:drop-shadow(0 7px 5px #59425330);animation:emojiBurst 2.3s cubic-bezier(.12,.72,.24,1) forwards}
+@keyframes emojiBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-25deg)}12%{opacity:1;transform:translate(calc(-50% + var(--dx)*.18),calc(-50% + var(--dy)*.18)) scale(1.18) rotate(12deg)}72%{opacity:1;transform:translate(calc(-50% + var(--dx)*.8),calc(-50% + var(--dy)*.8)) scale(1) rotate(var(--spin))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 35px)) scale(.75) rotate(var(--spin))}}
+@media(max-width:620px){.emoji-orbit{width:42px;height:42px;font-size:26px}.slide:nth-child(n) .emoji-orbit{top:72px;right:17px}.slide:nth-child(n) .emoji-orbit.second{top:auto;bottom:80px;left:15px;right:auto}}
+@media(prefers-reduced-motion:reduce){.emoji-orbit{animation:none}.emoji-burst{animation-duration:.5s}}
+
 </style>
 </head>
 <body>
 <main class="deck" aria-label="A little world for my little cookie">
 <section class="slide active" data-enter="enter-up">
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🥰</button>
+<button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>💖</button>
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>😘</button>
+<button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🌸</button>
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🦋</button>
+<button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🥹</button>
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🎀</button>
 <div class="inner"><div class="eyebrow">Just a little something from me</div><h1>Hey,<br><span class="accent">Cookichu!</span></h1><div class="cover-photo"><img src="assets/photo-1.jpg" alt="A favourite photo"></div><p class="lead">আশা করি ভালো আছো। হঠাৎ এমন কিছু দেখে একটু অবাক হতে পারো। আসলে তোমার জন্য ছোট্ট একটা কিছু বানাতে ইচ্ছা হলো। তাই এই আয়োজন—তোমাকে মনে করিয়ে দিতে, তুমি আমার কাছে কতটা স্পেশাল। আর হ্যাঁ, ওই মিষ্টি হাসিটার জন্যই এত আয়োজন!</p><div class="ornament">♡ · ✧ · ♡</div><button class="primary" id="startBtn">চলো, শুরু করা যাক ♡</button><p class="tiny" style="margin-top:15px">P.S. একটু বেশি effort দিয়ে ফেলেছি, বিচার কোরো না কিন্তু.</p></div>
 </section>
 <section class="slide" data-enter="enter-left">
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🦋</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>💗</button>
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>😍</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>💖</button>
 <div class="inner"><div class="eyebrow">A completely unbiased observation</div><h2>You’re unfairly<br><span class="accent">adorable.</span></h2><p class="lead">তোমার হাসি, হুটহাট বলা কথাগুলো—সব মিলিয়ে তুমি ভীষণ মিষ্টি। আর মজার ব্যাপার হলো, তুমি নিজেই বোধহয় বুঝতে পারো না কতটা adorable. এটা কিন্তু একদম unfair!</p><div class="photo-pair"><img src="assets/photo-2.jpg" alt="A lovely moment"><img src="assets/photo-3.jpg" alt="Another lovely moment"></div><p class="tiny">একবার আমার চোখ দিয়ে নিজেকে দেখতে পেলে বুঝতে, তোমাকে এত ভালো লাগার কারণটা কী। ♡</p><button class="soft corner-btn" data-next>Alright, I'll behave. Maybe. →</button></div>
 </section>
 <section class="slide" data-enter="enter-right">
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🎀</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>💕</button>
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>😘</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🫶</button>
 <div class="inner"><div class="eyebrow">A very serious investigation</div><h2>How are you this<br><span class="accent">easy to adore?</span></h2><div class="photo-pair"><img src="assets/photo-4.jpg" alt="A favourite smile"><img src="assets/photo-5.jpg" alt="A favourite memory"></div><p class="lead">তোমার হাসিটা একটু বেশিই সুন্দর, আর এই effortless cuteness… excuse me, এত charming হওয়ার অনুমতি কে দিয়েছে?</p><div style="margin-top:25px"><button class="soft" id="complimentBtn">One more? Obviously.</button></div><div class="hidden-note" id="complimentReveal">একটা কথা বলি? তোমার ছোটখাটো এলোমেলো কথাগুলোও মাঝে মাঝে দিনটা ভালো করে দেয়। এটাই বোধহয় তোমার ছোট্ট জাদু। ♡</div><button class="primary corner-btn" data-next>Okay, next. I'm not done →</button></div>
 </section>
 <section class="slide" data-enter="enter-down">
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🤗</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🌸</button>
 <div class="inner"><div class="eyebrow">A small truth, cookie</div><h2>Even on your off days,<br>you're still <span class="accent">wonderful.</span></h2><p class="lead">সবকিছু সবসময় নিখুঁত হতে হবে, এমন তো কোনো কথা নেই। একটা খারাপ দিন মানেই তুমি কম অসাধারণ হয়ে যাওনি। তুমি যেমন, ঠিক তেমনভাবেই সুন্দর।</p><img class="single-photo" src="assets/photo-6.jpg" alt="A gentle reminder"><div><button class="soft" id="hugBtn">A hug, no questions asked</button></div><div class="hidden-note" id="hugReveal">এই নাও, একখানা উষ্ণ আলিঙ্গন। কোনো প্রশ্ন নেই, কোনো উপদেশও না—শুধু একটু শান্তি আর অনেকটা আদর। 🫂</div><button class="primary left-btn" data-next>There's more, obviously →</button></div>
 </section>
 <section class="slide" data-enter="enter-left">
 <div class="inner"><div class="eyebrow">One thing about you</div><h2>Your happiness looks<br><span class="accent">good on you.</span></h2><div class="photo-pair"><img src="assets/photo-7.jpg" alt="A happy memory"><img src="assets/photo-8.jpg" alt="A lovely moment"></div><p class="lead">তোমার দিনগুলো ছোট ছোট adventure, অপ্রত্যাশিত হাসি আর সুন্দর স্মৃতিতে ভরে উঠুক। মন খুলে ঘুরে বেড়াও, নতুন কিছু দেখো, অনেক হাসো। আর তোমার জন্য একজন cheerleader তো আছেই—আমি, obviously.</p><p class="tiny" style="margin-top:17px">তোমার ব্যক্তিগত cheer squad? হ্যাঁ, দুর্ভাগ্যবশত আমিই। সবসময়। ♡</p><button class="soft top-btn" data-next>Wait, there's a note ♡</button></div>
 </section>
 <section class="slide" data-enter="enter-up">
+<button class="emoji-orbit" type="button" aria-label="Make a little emoji shower" data-emoji-burst>💌</button><button class="emoji-orbit second" type="button" aria-label="Make a little emoji shower" data-emoji-burst>🥹</button>
 <div class="inner"><div class="eyebrow">Okay, a tiny confession</div><h2>A few words<br><span class="accent">from me to you.</span></h2><div class="envelope"><button id="letterBtn"><span class="seal">♡</span><strong style="font-size:22px;font-weight:400">A little note, just yours</strong><br><span class="tiny">A little heart went into this</span></button></div><div class="hidden-note" id="letterReveal"><p>My little cookie, তুমি আমার জীবনের এক অপ্রত্যাশিত, সুন্দর একটা surprise. তোমার হাসি, এলোমেলো ভাবনা, mood swings—সব মিলিয়েই তো তুমি। আর সত্যি বলতে, তোমার এই সবটুকুই আমার ভালো লাগে।</p><p>জীবন তোমার প্রতি একটু বেশিই সদয় হোক। অনেক হাসির কারণ দিক, ভালো কিছু মানুষ দিক, আর এমন স্মৃতি দিক যেগুলো মনে পড়লে আপনাআপনি হাসি চলে আসে। তুমি এসবের সবটুকুই deserve করো।</p><p>আর একটা কথা—তোমাকে চিনতে পেরে আমি সত্যিই খুশি। তোমার প্রতি এতটা মায়া জন্মাবে, সেটা অবশ্য আগে ভাবিনি।</p><p class="final-sign">এমন মিষ্টি আর একটু troublesome-ই থেকো। ♡</p></div><p class="tiny" style="margin-top:17px"></p><button class="primary corner-btn" id="endingBtn">The final little thing ✨</button></div>
 </section>
 <section class="slide" data-enter="enter-right">
@@ -121,6 +158,13 @@ function note(midi,when,dur,vol){const f=440*Math.pow(2,(midi-69)/12),g=audioCon
 function tick(){if(!audioContext||musicMuted)return;while(nextTime<audioContext.currentTime+.3){const c=progression[Math.floor(step/8)%4],k=step%8;if(k===0)note(c[0],nextTime,2.8,.045);note(c[[2,3,4,5,4,3,2,1][k]],nextTime,1.7,.025);if(k===2||k===6)note(c[4],nextTime+.01,1.1,.012);nextTime+=beat*.5;step++}}
 async function startMusic(){if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();musicStarted=true;musicMuted=false;nextTime=audioContext.currentTime+.08;document.getElementById('musicBtn').textContent='♫ Piano on';document.getElementById('musicBtn').setAttribute('aria-pressed','true');clearInterval(timer);timer=setInterval(tick,100);tick()}
 document.getElementById('musicBtn').addEventListener('click',async e=>{e.stopPropagation();if(!musicStarted||musicMuted){await startMusic()}else{musicMuted=true;clearInterval(timer);await audioContext.suspend();e.currentTarget.textContent='♫ Play soft piano';e.currentTarget.setAttribute('aria-pressed','false')}});
+
+document.querySelectorAll('[data-emoji-burst]').forEach(btn=>btn.addEventListener('click',e=>{
+ e.stopPropagation();const rect=btn.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+ const set=['🥰','😍','😘','💖','💕','✨','🌸','🫶','🎀','🦋','💗','💫','🤍'];
+ for(let i=0;i<30;i++){const el=document.createElement('span');el.className='emoji-burst';el.textContent=set[Math.floor(Math.random()*set.length)];el.style.left=cx+'px';el.style.top=cy+'px';const angle=Math.random()*Math.PI*2,dist=90+Math.random()*Math.min(innerWidth*.42,260);el.style.setProperty('--dx',Math.cos(angle)*dist+'px');el.style.setProperty('--dy',Math.sin(angle)*dist+'px');el.style.setProperty('--spin',(Math.random()*100-50)+'deg');el.style.animationDelay=(Math.random()*.22)+'s';document.body.append(el);setTimeout(()=>el.remove(),2700)}
+}));
+
 count.textContent='01 / '+String(slides.length).padStart(2,'0');fill.style.width=(100/slides.length)+'%';
 </script>
 </body></html>
