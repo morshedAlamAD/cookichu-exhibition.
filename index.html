@@ -25,7 +25,9 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;marg
 .photo-slide{padding-top:35px}.photo-frame{height:min(66vh,650px);width:min(780px,100%);margin:0 auto 22px;display:flex;align-items:center;justify-content:center}.photo-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 18px 55px #493d4920}.caption{font-size:clamp(16px,2vw,20px);font-style:italic;color:var(--muted);margin:0 auto;max-width:680px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,24px);align-items:center;max-width:760px;margin:25px auto 12px}.duo img{width:100%;height:clamp(190px,38vh,390px);object-fit:cover;border:6px solid #fff;border-radius:43% 57% 51% 49% / 47% 42% 58% 53%;box-shadow:0 15px 40px #493d4918}.duo img:nth-child(2){border-radius:57% 43% 44% 56% / 42% 55% 45% 58%;transform:translateY(8px) rotate(2deg)}
 .letter{max-width:760px;margin:auto;text-align:left;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#675c68}.letter p{margin:0 0 19px}.signature{color:var(--rose);font-style:italic}
-.music{position:fixed;right:18px;top:16px;z-index:12;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:9px 14px;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);font-size:13px}.music-panel{position:fixed;right:12px;bottom:12px;z-index:20;width:min(320px,calc(100vw - 24px));padding:8px;background:#fffdfb;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 38px #493d4930}.music-panel[hidden]{display:none}.music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.music-panel p{font:12px Arial,sans-serif;color:var(--muted);margin:7px 4px 2px;text-align:center}
+.music{position:fixed;right:18px;top:16px;z-index:12;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:9px 14px;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);font-size:13px}
+.music[aria-pressed="true"]{background:#f4e8ed;border-color:#d9b8c4}
+
 .hint{font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8996;margin-top:38px}
 @media(max-width:620px){.slide{padding:48px 22px 30px}.slide .inner{padding:8px 0}.photo-frame{height:57vh}.duo{gap:10px;margin:20px auto 8px}.duo img{height:clamp(155px,29vh,250px);border-width:4px}.lead{line-height:1.55}.music{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
@@ -41,7 +43,7 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;marg
 <section class="slide"><div class="inner"><div class="eyebrow">One last thing</div><h2>A little note<br>from me to you.</h2><div class="letter"><p>Okay, one thing I really want you to remember: you're genuinely special. I love how you can be playful, thoughtful, funny, and completely yourself. You have so many lovely little things about you, and I hope you never start believing you're anything less than amazing.</p><p>You don't have to pretend you're okay with me. If you've had a rough day, if something is bothering you, or if you just want to talk about the most random thing, I'm here. I'll listen, I'll cheer you on, and I'll be happy to share a little moment with you. You don't have to find the perfect words.</p><p>And please, live your life freely. Try things, make mistakes, laugh loudly, change your mind, and follow whatever makes you happy. I'll always wish good things for you, and whenever you need a friend, you can count on me. No pressure, no expectations—just someone who cares and is here for you.</p><p class="signature">Made with a lot of warmth, admiration, and a very big smile meant for you. ♡</p></div><div class="ornament">♡</div><p class="small">I hope this made you smile, even just a little.</p></div></section>
 </main>
 
-<button class="music" id="musicBtn" type="button" aria-expanded="false">♫ Play our song</button><div class="music-panel" id="musicPanel" hidden><iframe id="youtubeMusic" title="My Little Cookie soundtrack" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>Our little soundtrack · Keep this player open while turning the pages ♡</p></div>
+<button class="music" id="musicBtn" type="button" aria-pressed="false">♫ Play soft piano</button>
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];
@@ -53,31 +55,59 @@ let startX=0,suppressTapUntil=0;
 deck.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
 deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65){suppressTapUntil=Date.now()+500;show(Math.max(0,Math.min(slides.length-1,page+(dx<0?1:-1))))}},{passive:true});
 const musicBtn=document.getElementById('musicBtn');
-const musicPanel=document.getElementById('musicPanel');
-const youtubeMusic=document.getElementById('youtubeMusic');
-let musicOpen=false,musicStarted=false;
-function startChosenTrack(){
-  if(musicStarted)return;
-  musicStarted=true;
-  musicPanel.hidden=false;
-  musicOpen=true;
-  musicBtn.textContent='♫ Music is on · Player';
-  musicBtn.setAttribute('aria-expanded','true');
-  youtubeMusic.src='https://www.youtube-nocookie.com/embed/FoCG-WNsZio?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=FoCG-WNsZio';
+let audioContext=null,musicStarted=false,musicMuted=false,scheduler=null,nextNoteTime=0,step=0;
+const tempo=76,beat=60/tempo;
+const progression=[
+  [48,55,60,64,67,71,76], // Cmaj7
+  [45,52,57,60,64,67,72], // Am7
+  [41,48,53,57,60,64,69], // Fmaj7
+  [43,50,55,59,62,64,69]  // G6
+];
+function pianoNote(midi,when,duration,velocity){
+  const ctx=audioContext, fundamental=440*Math.pow(2,(midi-69)/12);
+  const voice=ctx.createGain(); voice.gain.setValueAtTime(0.0001,when);
+  voice.gain.exponentialRampToValueAtTime(Math.max(.0002,velocity),when+.012);
+  voice.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  const tone=ctx.createBiquadFilter();tone.type='lowpass';tone.frequency.setValueAtTime(3600,when);tone.frequency.exponentialRampToValueAtTime(850,when+duration);
+  voice.connect(tone);tone.connect(ctx.destination);
+  [1,2,3,4].forEach((partial,index)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(fundamental*partial,when);
+    gain.gain.value=[1,.34,.12,.035][index];
+    osc.connect(gain);gain.connect(voice);osc.start(when);osc.stop(when+duration+.04);
+  });
 }
-musicBtn.addEventListener('click',()=>{
-  if(!musicStarted){startChosenTrack();return;}
-  musicOpen=!musicOpen;
-  musicPanel.hidden=!musicOpen;
-  musicBtn.textContent=musicOpen?'♫ Hide player':'♫ Show music player';
-  musicBtn.setAttribute('aria-expanded',String(musicOpen));
+function scheduleMusic(){
+  if(!audioContext||musicMuted)return;
+  while(nextNoteTime<audioContext.currentTime+.35){
+    const chord=progression[Math.floor(step/8)%progression.length];
+    const beatIndex=step%8;
+    if(beatIndex===0)pianoNote(chord[0],nextNoteTime,2.6,.055);
+    const pattern=[2,3,4,5,4,3,2,1];
+    const note=chord[pattern[beatIndex]];
+    pianoNote(note,nextNoteTime,1.65,beatIndex%2===0?.032:.024);
+    if(beatIndex===2||beatIndex===6)pianoNote(chord[4],nextNoteTime+.015,1.2,.014);
+    nextNoteTime+=beat*.5;step++;
+  }
+}
+async function startMusic(){
+  if(!audioContext){audioContext=new (window.AudioContext||window.webkitAudioContext)();}
+  await audioContext.resume();
+  musicStarted=true;musicMuted=false;nextNoteTime=audioContext.currentTime+.08;
+  musicBtn.textContent='♫ Soft piano · On';musicBtn.setAttribute('aria-pressed','true');
+  if(scheduler)clearInterval(scheduler);scheduler=setInterval(scheduleMusic,100);scheduleMusic();
+}
+musicBtn.addEventListener('click',async()=>{
+  if(!musicStarted||musicMuted){await startMusic();return;}
+  musicMuted=true;musicBtn.textContent='♫ Play soft piano';musicBtn.setAttribute('aria-pressed','false');
+  if(scheduler)clearInterval(scheduler);if(audioContext)await audioContext.suspend();
 });
 // The first tap anywhere in the story starts the soundtrack; mobile
 // browsers require a user gesture before unmuted audio can begin.
 deck.addEventListener('click',e=>{
   if(Date.now()<suppressTapUntil)return;
   if(e.target.closest('button,a,input,textarea,select'))return;
-  if(!musicStarted)startChosenTrack();
+  if(!musicStarted)startMusic();
   show(Math.min(page+1,slides.length-1));
 });
 show(0);
