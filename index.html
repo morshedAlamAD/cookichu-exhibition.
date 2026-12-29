@@ -50,7 +50,7 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;marg
 <section class="slide"><div class="inner"><div class="eyebrow">That's all for now</div><h2>Keep your<br>little spark.</h2><p class="lead">Take care of yourself, okay? Keep smiling when you can, rest when you need to, and never stop making room for the things that make you happy.</p><div class="ornament">♡</div><p class="quote">I hope this little surprise made your day a little softer.</p><p class="small">See you around, Cookichu. ✧</p></div></section>
 </main>
 
-<button class="music" id="musicBtn" type="button">♫ Play date-night piano</button>
+<button class="music" id="musicBtn" type="button">♫ Tap to play piano</button>
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];
@@ -62,7 +62,7 @@ let startX=0,suppressTapUntil=0;
 deck.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
 deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65){suppressTapUntil=Date.now()+500;show(Math.max(0,Math.min(slides.length-1,page+(dx<0?1:-1))))}},{passive:true});
 const musicBtn=document.getElementById('musicBtn');
-let pianoContext=null,pianoTimer=null,nextPianoTime=0,pianoStep=0;
+let pianoContext=null,pianoTimer=null,nextPianoTime=0,pianoStep=0,masterGain=null;
 const tempo=68,beat=60/tempo,bar=beat*4;
 const pianoBars=[
   [41,53,57,60,64,67], [40,52,55,60,62,67],
@@ -80,10 +80,10 @@ function pianoNote(midi,when,duration,volume=0.07){
   const voice=ctx.createGain(),filter=ctx.createBiquadFilter();
   filter.type='lowpass';filter.frequency.setValueAtTime(4200,when);filter.frequency.exponentialRampToValueAtTime(1250,when+duration);
   voice.gain.setValueAtTime(0.0001,when);
-  voice.gain.exponentialRampToValueAtTime(volume,when+0.012);
-  voice.gain.exponentialRampToValueAtTime(Math.max(0.0002,volume*0.34),when+0.22);
+  voice.gain.exponentialRampToValueAtTime(volume*1.8,when+0.012);
+  voice.gain.exponentialRampToValueAtTime(Math.max(0.0002,volume*0.62),when+0.22);
   voice.gain.exponentialRampToValueAtTime(0.0001,when+duration);
-  filter.connect(voice);voice.connect(ctx.destination);
+  filter.connect(voice);voice.connect(masterGain||ctx.destination);
   [[1,1],[2.01,0.19],[3.98,0.055]].forEach(([harmonic,level])=>{
     const osc=ctx.createOscillator(),g=ctx.createGain();
     osc.type='sine';osc.frequency.setValueAtTime(freq*harmonic,when);
@@ -108,12 +108,17 @@ async function startPiano(){
     const AudioContextClass=window.AudioContext||window.webkitAudioContext;
     if(!AudioContextClass)throw new Error('Audio unavailable');
     pianoContext=new AudioContextClass();
+    masterGain=pianoContext.createGain();
+    masterGain.gain.value=0.85;
+    masterGain.connect(pianoContext.destination);
   }
   if(pianoContext.state!=='running'){
-    await pianoContext.resume();
+    // Request playback immediately inside the user's tap gesture.
+    const resumeRequest=pianoContext.resume();
     nextPianoTime=pianoContext.currentTime+0.08;
     schedulePiano();
-    if(!pianoTimer)pianoTimer=setInterval(schedulePiano,100);
+    if(!pianoTimer)pianoTimer=setInterval(schedulePiano,80);
+    await resumeRequest;
   }
   musicBtn.textContent='♫ Pause piano';
 }
