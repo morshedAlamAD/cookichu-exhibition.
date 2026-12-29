@@ -8,29 +8,26 @@
 :root{--ink:#493d49;--muted:#817582;--rose:#b8798b;--paper:#fbf6f1;--lav:#eee8f2;--line:#e8dce2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 button{font:inherit}.deck{height:100svh;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f5e8eb 0,transparent 58%),linear-gradient(145deg,#fbf6f1,#f0ebf4)}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(38px,7vw,90px) clamp(25px,8vw,120px) 105px;opacity:0;visibility:hidden;transform:translateX(4%);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),visibility .55s;overflow-y:auto}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(38px,7vw,90px) clamp(25px,8vw,120px) 42px;opacity:0;visibility:hidden;transform:translateX(4%);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),visibility .55s;overflow-y:auto}
 .slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:1}
 .slide.from-left{transform:translateX(-4%)}.slide.active.from-left{transform:translateX(0)}
 .inner{width:min(920px,100%);margin:auto;text-align:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
 h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;margin:15px 0 28px}h2{font-size:clamp(34px,6vw,66px);line-height:1.12;margin:12px 0 24px}
 .lead{font-size:clamp(18px,2.3vw,24px);line-height:1.75;color:#6d606d;max-width:760px;margin:0 auto}.small{font-style:italic;color:var(--muted);font-size:18px}.ornament{color:var(--rose);font-size:28px;letter-spacing:.5em;margin:30px 0}
 .quote{max-width:780px;margin:25px auto;font-size:clamp(25px,4vw,43px);line-height:1.5;font-style:italic;color:#665767}.quote:before{content:'“';color:#c38d9d}.quote:after{content:'”';color:#c38d9d}
-.cover-photo{position:relative;width:clamp(112px,17vw,158px);height:clamp(112px,17vw,158px);margin:2px auto 22px;padding:6px;background:#fff;border:1px solid #e8cfd7;border-radius:43% 57% 61% 39% / 48% 42% 58% 52%;box-shadow:0 14px 34px #8f64751f;transform:rotate(-4deg)}
+.cover-photo{position:relative;width:clamp(145px,20vw,190px);height:clamp(145px,20vw,190px);margin:2px auto 22px;padding:6px;background:#fff;border:1px solid #e8cfd7;border-radius:43% 57% 61% 39% / 48% 42% 58% 52%;box-shadow:0 14px 34px #8f64751f;transform:rotate(-4deg)}
 .cover-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .cover-photo:after{content:'♡';position:absolute;right:-13px;bottom:4px;width:34px;height:34px;display:grid;place-items:center;background:#fff7f5;border:1px solid #e8cfd7;border-radius:50%;color:#b8798b;font-size:22px;box-shadow:0 5px 15px #493d4918}
 .photo-frame img{border-radius:52% 48% 43% 57% / 43% 46% 54% 57%;border:7px solid #fff;box-shadow:0 18px 55px #493d4920,0 0 0 1px #ead9df}
 .duo img{border:6px solid #fff;border-radius:43% 57% 51% 49% / 47% 42% 58% 53%;box-shadow:0 15px 40px #493d4918,0 0 0 1px #ead9df}
 .duo img:nth-child(2){border-radius:57% 43% 44% 56% / 42% 55% 45% 58%;transform:translateY(10px) rotate(2deg)}
-@media(max-width:620px){.cover-photo{width:112px;height:112px;margin:0 auto 15px}.photo-frame img{border-width:5px}.duo img{border-width:4px}}
+@media(max-width:620px){.cover-photo{width:145px;height:145px;margin:0 auto 15px}.photo-frame img{border-width:5px}.duo img{border-width:4px}}
 .photo-slide{padding-top:35px}.photo-frame{height:min(66vh,650px);width:min(780px,100%);margin:0 auto 22px;display:flex;align-items:center;justify-content:center}.photo-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:5px;box-shadow:0 18px 55px #493d4920}.caption{font-size:clamp(16px,2vw,20px);font-style:italic;color:var(--muted);margin:0 auto;max-width:680px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;max-width:920px;margin:28px auto}.duo img{width:100%;height:min(54vh,520px);object-fit:contain;border-radius:4px;box-shadow:0 15px 40px #493d4918}
 .letter{max-width:760px;margin:auto;text-align:left;font-size:clamp(17px,2vw,20px);line-height:1.85;color:#675c68}.letter p{margin:0 0 19px}.signature{color:var(--rose);font-style:italic}
-.controls{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 18px 20px;background:linear-gradient(transparent,#fbf6f1eF 35%)}
-.nav{border:1px solid #cdaab5;background:#fff9;border-radius:50px;padding:10px 19px;color:var(--ink);cursor:pointer;min-width:88px;backdrop-filter:blur(8px)}.nav:disabled{opacity:.35;cursor:default}
-.progress{font:11px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);min-width:54px;text-align:center}.dots{display:flex;gap:6px;align-items:center}.dot{border:0;width:6px;height:6px;padding:0;border-radius:10px;background:#d9c7ce;cursor:pointer;transition:all .2s}.dot.active{width:19px;background:var(--rose)}
 .music{position:fixed;right:18px;top:16px;z-index:12;border:1px solid var(--line);background:#fff9;border-radius:30px;padding:9px 14px;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);font-size:13px}
 .hint{font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8996;margin-top:38px}
-@media(max-width:620px){.slide{padding:48px 22px 100px}.photo-frame{height:57vh}.duo{gap:10px}.duo img{height:40vh}.dots{gap:4px}.dot{width:5px;height:5px}.dot.active{width:13px}.nav{min-width:72px;padding:9px 13px}.controls{gap:10px}.music{top:10px;right:10px}}
+@media(max-width:620px){.slide{padding:48px 22px 42px}.photo-frame{height:57vh}.duo{gap:10px}.duo img{height:40vh}.music{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
 </style>
 </head>
@@ -54,13 +51,11 @@ h1,h2,p{font-weight:400}h1{font-size:clamp(48px,9vw,100px);line-height:1.02;marg
 </main>
 
 <button class="music" id="musicBtn" type="button">♫ Play date-night piano</button>
-<nav class="controls" aria-label="Presentation navigation"><button class="nav" id="prev" type="button">← Back</button><div class="dots" id="dots" aria-label="Choose a page"></div><span class="progress" id="progress">01 / 14</span><button class="nav" id="next" type="button">Next →</button></nav>
+
 <script>
-const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress');
+const slides=[...document.querySelectorAll('.slide')];
 let page=0;
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.type='button';d.setAttribute('aria-label','Go to page '+(i+1));d.addEventListener('click',()=>show(i));dots.appendChild(d)});
-function show(i){if(i<0||i>=slides.length)return;const direction=i>page?'':'from-left';slides[page].classList.remove('active','from-left');page=i;slides[page].classList.toggle('from-left',direction==='from-left');requestAnimationFrame(()=>slides[page].classList.add('active'));[...dots.children].forEach((d,j)=>d.classList.toggle('active',j===page));progress.textContent=String(page+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=page===0;next.disabled=page===slides.length-1}
-prev.addEventListener('click',()=>show(page-1));next.addEventListener('click',()=>show(page+1));
+function show(i){if(i<0||i>=slides.length)return;const direction=i>page?'':'from-left';slides[page].classList.remove('active','from-left');page=i;slides[page].classList.toggle('from-left',direction==='from-left');requestAnimationFrame(()=>slides[page].classList.add('active'))}
 document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(Math.min(page+1,slides.length-1))}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(Math.max(page-1,0))}});
 const deck=document.querySelector('.deck');
 let startX=0,suppressTapUntil=0;
